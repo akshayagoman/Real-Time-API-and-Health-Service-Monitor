@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PulseWatch — Service Health</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div><p class="eyebrow">REAL-TIME OBSERVABILITY</p><h1>PulseWatch</h1><p class="subtitle">Know when your services need attention.</p></div>
+      <button class="primary" id="open-modal">+ Add monitor</button>
+    </header>
+    <section class="summary" id="summary"></section>
+    <section class="panel"><div class="section-head"><h2>Monitors</h2><span id="updated"></span></div><div id="monitors" class="monitor-list"></div></section>
+  </main>
+  <dialog id="monitor-modal">
+    <form id="monitor-form">
+      <div class="modal-head"><h2>Add a monitor</h2><button type="button" class="close" id="close-modal">×</button></div>
+      <label>Display name<input name="name" required placeholder="Production API"></label>
+      <label>Service URL<input name="url" type="url" required placeholder="https://api.example.com/health"></label>
+      <div class="form-grid"><label>Expected HTTP status<input name="expected_status" type="number" value="200" min="100" max="599"></label><label>Check every (seconds)<input name="interval_seconds" type="number" value="60" min="15"></label></div>
+      <div class="form-grid"><label>Method<select name="method"><option>GET</option><option>HEAD</option><option>POST</option></select></label><label>Timeout (seconds)<input name="timeout_seconds" type="number" value="10" min="1" max="120"></label></div>
+      <p class="form-error" id="form-error"></p><button class="primary" type="submit">Create monitor</button>
+    </form>
+  </dialog>
+  <template id="empty-state"><div class="empty"><div>◌</div><h3>No services yet</h3><p>Add your first endpoint to start tracking its health.</p></div></template>
+  <script src="/static/app.js"></script>
+</body>
+</html>
+
